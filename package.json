@@ -1,0 +1,24 @@
+{
+  "name": "site-cloner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "URL-to-standalone-UI cloner: Playwright capture, DOM/CSS localization, preview and zip download.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "clone": "node src/cli.mjs",
+    "start": "node src/server.mjs",
+    "test": "node test/smoke.mjs",
+    "test:ui": "node test/ui-check.mjs"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "express": "^4.21.2",
+    "linkedom": "^0.18.11",
+    "playwright": "1.55.0",
+    "postcss": "^8.5.3",
+    "postcss-value-parser": "^4.2.0"
+  }
+}

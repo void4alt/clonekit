@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloneKit — Turn websites into code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@500;600;700&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="">
+  <script>
+    try {
+      const saved = localStorage.getItem('clonekit-theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch {}
+  </script>
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="CloneKit home">
+        <span class="brand-mark" id="brand-bee-slot" aria-hidden="true">
+          <svg class="pixel-bee-svg" viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">
+            <g class="bee-wings">
+              <rect x="4" y="2" width="3" height="3" fill="#FFF8E7"/>
+              <rect x="9" y="2" width="3" height="3" fill="#FFF8E7"/>
+              <rect x="4" y="1" width="2" height="1" fill="#EAD69F"/>
+              <rect x="10" y="1" width="2" height="1" fill="#EAD69F"/>
+              <rect x="3" y="2" width="1" height="2" fill="#382416"/>
+              <rect x="12" y="2" width="1" height="2" fill="#382416"/>
+              <rect x="4" y="1" width="3" height="1" fill="#382416"/>
+              <rect x="9" y="1" width="3" height="1" fill="#382416"/>
+            </g>
+            <g class="bee-body">
+              <rect x="4" y="5" width="8" height="1" fill="#382416"/>
+              <rect x="3" y="6" width="10" height="5" fill="#382416"/>
+              <rect x="4" y="11" width="8" height="1" fill="#382416"/>
+              <rect x="13" y="8" width="2" height="1" fill="#382416"/>
+              <rect x="4" y="6" width="2" height="5" fill="#F4C542"/>
+              <rect x="8" y="6" width="2" height="5" fill="#F4C542"/>
+              <rect x="11" y="7" width="1" height="3" fill="#DFAF27"/>
+              <rect x="3" y="7" width="1" height="3" fill="#F4C542"/>
+              <rect x="4" y="7" width="1" height="1" fill="#382416"/>
+              <rect x="4" y="9" width="1" height="1" fill="#49301D"/>
+              <rect x="2" y="6" width="1" height="1" fill="#382416"/>
+              <rect x="1" y="5" width="1" height="1" fill="#382416"/>
+              <rect x="2" y="10" width="1" height="1" fill="#382416"/>
+              <rect x="5" y="12" width="1" height="1" fill="#382416"/>
+              <rect x="9" y="12" width="1" height="1" fill="#382416"/>
+            </g>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">CloneKit</span>
+          <span class="brand-tag">v1.0 · BETA</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="#workspace" class="nav-link" data-nav="product">Product</a>
+        <button type="button" class="nav-link" data-modal="docs">Documentation</button>
+        <button type="button" class="nav-link" data-modal="changelog">Changelog</button>
+        <button type="button" class="nav-link" data-modal="examples">Examples</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="health" id="health" href="#history" title="API server status">api</a>
+        <button type="button" class="nav-link nav-github" data-modal="github">GitHub</button>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode" title="Toggle theme"></button>
+        <button type="button" id="btn-get-started" class="btn primary small">Get started</button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu"></button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav hidden" aria-hidden="true">
+      <div class="mobile-nav-links">
+        <a href="#workspace" class="mobile-nav-link" data-nav="product">Product</a>
+        <button type="button" class="mobile-nav-link" data-modal="docs">Documentation</button>
+        <button type="button" class="mobile-nav-link" data-modal="changelog">Changelog</button>
+        <button type="button" class="mobile-nav-link" data-modal="examples">Examples</button>
+        <button type="button" class="mobile-nav-link" data-modal="github">GitHub &amp; CLI</button>
+      </div>
+      <div class="mobile-nav-foot">
+        <button type="button" id="mobile-theme-toggle" class="btn ghost small">Switch Theme</button>
+        <button type="button" id="mobile-get-started" class="btn primary small">Get started</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="workspace">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">A LITTLE TOOL FOR BIG IDEAS</div>
+          <h1>Turn websites into code.</h1>
+          <p class="sub">Paste a URL. Recreate the interface. Get the code. No unnecessary complexity.</p>
+          <p class="trust-line">Your URL. Your code. Your control.</p>
+        </div>
+
+        <button type="button" id="hero-bee" class="hero-bee" aria-label="CloneKit bee mascot — click to buzz" title="Click to buzz">
+          <span class="hero-bee-sprite" aria-hidden="true">
+            <svg class="pixel-bee-svg" viewBox="0 0 16 16" width="44" height="44" shape-rendering="crispEdges">
+              <g class="bee-wings">
+                <rect x="4" y="2" width="3" height="3" fill="#FFF8E7"/>
+                <rect x="9" y="2" width="3" height="3" fill="#FFF8E7"/>
+                <rect x="4" y="1" width="2" height="1" fill="#EAD69F"/>
+                <rect x="10" y="1" width="2" height="1" fill="#EAD69F"/>
+                <rect x="3" y="2" width="1" height="2" fill="#382416"/>
+                <rect x="12" y="2" width="1" height="2" fill="#382416"/>
+                <rect x="4" y="1" width="3" height="1" fill="#382416"/>
+                <rect x="9" y="1" width="3" height="1" fill="#382416"/>
+              </g>
+              <g class="bee-body">
+                <rect x="4" y="5" width="8" height="1" fill="#382416"/>
+                <rect x="3" y="6" width="10" height="5" fill="#382416"/>
+                <rect x="4" y="11" width="8" height="1" fill="#382416"/>
+                <rect x="13" y="8" width="2" height="1" fill="#382416"/>
+                <rect x="4" y="6" width="2" height="5" fill="#F4C542"/>
+                <rect x="8" y="6" width="2" height="5" fill="#F4C542"/>
+                <rect x="11" y="7" width="1" height="3" fill="#DFAF27"/>
+                <rect x="3" y="7" width="1" height="3" fill="#F4C542"/>
+                <rect x="4" y="7" width="1" height="1" fill="#382416"/>
+                <rect x="4" y="9" width="1" height="1" fill="#49301D"/>
+                <rect x="2" y="6" width="1" height="1" fill="#382416"/>
+                <rect x="1" y="5" width="1" height="1" fill="#382416"/>
+                <rect x="2" y="10" width="1" height="1" fill="#382416"/>
+                <rect x="5" y="12" width="1" height="1" fill="#382416"/>
+                <rect x="9" y="12" width="1" height="1" fill="#382416"/>
+              </g>
+            </svg>
+          </span>
+          <span class="hero-bee-caption">BUZZ!</span>
+        </button>
+      </div>
+
+      <ol class="process-steps" aria-label="Cloning workflow">
+        <li><span class="step-num">1</span><span class="step-label">Enter URL</span></li>
+        <li><span class="step-num">2</span><span class="step-label">Analyze website</span></li>
+        <li><span class="step-num">3</span><span class="step-label">Rebuild interface</span></li>
+        <li><span class="step-num">4</span><span class="step-label">Export source code</span></li>
+      </ol>
+
+      <div class="cloner-panel">
+        <form id="clone-form" class="urlbar" autocomplete="off">
+          <div class="urlbar-input-wrap">
+            <span class="urlbar-prefix" aria-hidden="true">URL</span>
+            <input id="url-input" type="text" name="url" placeholder="https://example.com" spellcheck="false" autocomplete="off" aria-label="Website URL to clone" autofocus>
+          </div>
+          <div class="urlbar-tools">
+            <button type="button" id="btn-paste" class="btn ghost small tool-btn" title="Paste URL from clipboard"></button>
+            <button type="button" id="btn-clear" class="btn ghost small tool-btn" title="Clear URL input"></button>
+            <button id="clone-btn" type="submit" class="btn primary clone-submit"><span>CLONE WEBSITE →</span></button>
+          </div>
+        </form>
+
+        <div id="form-error" class="form-error" role="alert"></div>
+
+        <details class="advanced">
+          <summary>
+            <span>Configuration &amp; capture options</span>
+            <span class="summary-hint">mode, viewports, auth cookies, headers</span>
+          </summary>
+
+          <div class="advanced-body">
+            <div class="advanced-row">
+              <div class="field-group">
+                <label class="field-label" for="mode-input">Clone mode</label>
+                <select id="mode-input" class="mode-select" aria-label="Clone mode">
+                  <option value="live" selected>Live JS + 3D</option>
+                  <option value="static">Static UI</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label" id="vp-req-note">Target viewports (Desktop 1440 always included)</span>
+                <div class="vp-row">
+                  <label class="chip chip-locked" title="Desktop 1440px is always captured by the server">
+                    <input type="checkbox" name="vp" value="desktop" checked data-locked="true" aria-describedby="vp-req-note">
+                    <span>Desktop · 1440 <em class="lock-tag">REQ</em></span>
+                  </label>
+                  <label class="chip">
+                    <input type="checkbox" name="vp" value="tablet">
+                    <span>Tablet · 768</span>
+                  </label>
+                  <label class="chip">
+                    <input type="checkbox" name="vp" value="mobile" checked>
+                    <span>Mobile · 390</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="advanced-grid">
+              <label>
+                <span>Auth cookies (cookie header format)</span>
+                <input id="auth-input" type="text" placeholder="session=abc123; token=xyz" spellcheck="false">
+              </label>
+              <label>
+                <span>Extra request headers (JSON)</span>
+                <input id="headers-input" type="text" placeholder='{"authorization":"Bearer ..."}' spellcheck="false">
+              </label>
+            </div>
+
+            <div class="advanced-foot">
+              <label class="opt-check">
+                <input type="checkbox" id="opt-auto-inspect" checked>
+                <span>Auto-inspect bundle on completion</span>
+              </label>
+              <p class="capture-notes">
+                Captures full-page screenshots, localizes CSS/fonts/images/assets, and packages <code>bundle.zip</code> on your local server. Private/loopback IPs are blocked by SSRF guards.
+              </p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="progress-card" class="card progress-card hidden" aria-live="polite">
+      <div class="progress-head">
+        <div class="progress-bee-wrap">
+          <span class="working-bee" aria-hidden="true">
+            <svg class="pixel-bee-svg" viewBox="0 0 16 16" width="32" height="32" shape-rendering="crispEdges">
+              <g class="bee-wings">
+                <rect x="4" y="2" width="3" height="3" fill="#FFF8E7"/>
+                <rect x="9" y="2" width="3" height="3" fill="#FFF8E7"/>
+                <rect x="3" y="2" width="1" height="2" fill="#382416"/>
+                <rect x="12" y="2" width="1" height="2" fill="#382416"/>
+                <rect x="4" y="1" width="3" height="1" fill="#382416"/>
+                <rect x="9" y="1" width="3" height="1" fill="#382416"/>
+              </g>
+              <g class="bee-body">
+                <rect x="4" y="5" width="8" height="1" fill="#382416"/>
+                <rect x="3" y="6" width="10" height="5" fill="#382416"/>
+                <rect x="4" y="11" width="8" height="1" fill="#382416"/>
+                <rect x="13" y="8" width="2" height="1" fill="#382416"/>
+                <rect x="4" y="6" width="2" height="5" fill="#F4C542"/>
+                <rect x="8" y="6" width="2" height="5" fill="#F4C542"/>
+                <rect x="11" y="7" width="1" height="3" fill="#DFAF27"/>
+                <rect x="3" y="7" width="1" height="3" fill="#F4C542"/>
+                <rect x="4" y="7" width="1" height="1" fill="#382416"/>
+              </g>
+            </svg>
+          </span>
+          <div class="progress-title-col">
+            <div class="eyebrow" id="progress-eyebrow">EXTRACTING SITE</div>
+            <div class="progress-url" id="progress-url"></div>
+          </div>
+        </div>
+        <div class="progress-pct" id="progress-pct">0%</div>
+      </div>
+
+      <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+
+      <ol class="stages" id="stages">
+        <li data-step="1" data-min="0"><span class="stage-code">01</span><span>01 — Connecting to website</span></li>
+        <li data-step="2" data-min="20"><span class="stage-code">02</span><span>02 — Analyzing structure</span></li>
+        <li data-step="3" data-min="38"><span class="stage-code">03</span><span>03 — Extracting assets</span></li>
+        <li data-step="4" data-min="60"><span class="stage-code">04</span><span>04 — Rebuilding layout</span></li>
+        <li data-step="5" data-min="86"><span class="stage-code">05</span><span>05 — Preparing source code</span></li>
+      </ol>
+
+      <div class="progress-stage" id="progress-stage">queued</div>
+
+      <div id="progress-error" class="progress-error hidden" role="alert">
+        <p id="progress-error-text"></p>
+        <div class="progress-error-actions">
+          <button type="button" id="btn-retry-url" class="btn primary small">Try another URL</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="card result hidden">
+      <div class="result-head">
+        <div class="result-meta">
+          <div class="fresh-badge" id="fresh-badge">Freshly extracted.</div>
+          <h2 class="result-title" id="result-title"></h2>
+          <div class="result-url" id="result-url"></div>
+          <div class="badges" id="result-badges"></div>
+        </div>
+        <div class="result-actions">
+          <a class="btn ghost" id="btn-open" target="_blank" rel="noopener">Open Preview ↗</a>
+          <a class="btn primary" id="btn-download">Download bundle.zip</a>
+        </div>
+      </div>
+
+      <div class="workspace-tabs" role="tablist" aria-label="Workspace views">
+        <button type="button" class="workspace-tab active" data-view="split" role="tab" aria-selected="true">Split Pane</button>
+        <button type="button" class="workspace-tab" data-view="preview" role="tab" aria-selected="false">Preview Only</button>
+        <button type="button" class="workspace-tab" data-view="source" role="tab" aria-selected="false">Source &amp; Files</button>
+        <button type="button" class="workspace-tab" data-view="shots" role="tab" aria-selected="false">Screenshots</button>
+        <button type="button" class="workspace-tab" data-view="inspectors" role="tab" aria-selected="false">Inspectors</button>
+        <button type="button" class="workspace-tab" data-view="details" role="tab" aria-selected="false">Details &amp; Warnings</button>
+      </div>
+
+      <div id="workspace-grid" class="workspace-grid" data-view="split">
+        <div class="workspace-pane" id="pane-preview">
+          <div class="preview-toolbar">
+            <div class="seg" id="vp-seg"></div>
+            <div class="preview-note" id="preview-note"></div>
+            <div class="preview-toolbar-btns">
+              <button class="btn ghost small" id="btn-compare" type="button">Compare</button>
+              <button class="btn ghost small" id="btn-reload" type="button">Reload</button>
+            </div>
+          </div>
+          <div class="compare-wrap" id="compare-wrap">
+            <div class="frame-wrap" id="frame-wrap">
+              <div class="browser-chrome" id="browser-chrome">
+                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                <span class="address" id="frame-address"></span>
+              </div>
+              <iframe id="preview-frame" title="Cloned UI preview" sandbox="allow-same-origin allow-scripts allow-pointer-lock"></iframe>
+            </div>
+            <div class="compare-shot hidden" id="compare-shot">
+              <div class="browser-chrome"><span class="address">Original capture</span></div>
+              <img id="compare-shot-img" alt="Original captured screenshot">
+            </div>
+          </div>
+        </div>
+
+        <div class="workspace-pane" id="pane-source">
+          <div class="pane-placeholder">Select a completed clone to inspect extracted source code, files, and assets.</div>
+        </div>
+
+        <div class="workspace-pane" id="pane-shots">
+          <div class="preview-toolbar">
+            <div class="seg" id="shot-seg"></div>
+          </div>
+          <div class="shot-wrap"><img id="shot-img" alt="Captured screenshot"></div>
+        </div>
+
+        <div class="workspace-pane" id="pane-inspectors">
+          <div class="pane-placeholder">Client-side color, font, image, link, metadata, and DOM structure inspectors load here.</div>
+        </div>
+
+        <div class="workspace-pane" id="pane-details">
+          <div class="details-grid">
+            <div class="detail-card"><span>Source URL</span><strong id="d-url"></strong></div>
+            <div class="detail-card"><span>Final URL</span><strong id="d-final"></strong></div>
+            <div class="detail-card"><span>Cloned at</span><strong id="d-time"></strong></div>
+            <div class="detail-card"><span>Assets</span><strong id="d-assets"></strong></div>
+            <div class="detail-card"><span>Bundle size</span><strong id="d-size"></strong></div>
+            <div class="detail-card"><span>API mocks</span><strong id="d-mocks"></strong></div>
+            <div class="detail-card"><span>Fallbacks</span><strong id="d-fb"></strong></div>
+          </div>
+          <div class="warn-block hidden" id="warn-block">
+            <div class="eyebrow">Fidelity warnings</div>
+            <ul id="warn-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="section-head">
+        <h2>Recent clones</h2>
+        <button type="button" class="btn ghost small" id="refresh-history">Refresh</button>
+      </div>
+      <div id="history" class="history">
+        <div class="boot-loader" id="boot-loader">
+          <span class="working-bee" aria-hidden="true">
+            <svg class="pixel-bee-svg" viewBox="0 0 16 16" width="24" height="24" shape-rendering="crispEdges">
+              <g class="bee-wings">
+                <rect x="4" y="2" width="3" height="3" fill="#FFF8E7"/>
+                <rect x="9" y="2" width="3" height="3" fill="#FFF8E7"/>
+                <rect x="3" y="2" width="1" height="2" fill="#382416"/>
+                <rect x="12" y="2" width="1" height="2" fill="#382416"/>
+              </g>
+              <g class="bee-body">
+                <rect x="4" y="5" width="8" height="1" fill="#382416"/>
+                <rect x="3" y="6" width="10" height="5" fill="#382416"/>
+                <rect x="4" y="11" width="8" height="1" fill="#382416"/>
+                <rect x="4" y="6" width="2" height="5" fill="#F4C542"/>
+                <rect x="8" y="6" width="2" height="5" fill="#F4C542"/>
+              </g>
+            </svg>
+          </span>
+          <span>Checking local hive…</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-honeycomb-strip" aria-hidden="true"></div>
+    <div class="foot-inner">
+      <div class="foot-brand-col">
+        <div class="foot-brand">
+          <span id="foot-bee-slot" aria-hidden="true"></span>
+          <span class="brand-name">CloneKit</span>
+          <span id="foot-comb-slot" aria-hidden="true"></span>
+        </div>
+        <p class="foot-desc">Local-first UI capture, asset localization, and source inspection.</p>
+      </div>
+
+      <nav class="foot-links" aria-label="Footer links">
+        <button type="button" class="foot-link" data-modal="docs">Documentation</button>
+        <button type="button" class="foot-link" data-modal="github">GitHub</button>
+        <button type="button" class="foot-link" data-modal="changelog">Changelog</button>
+        <button type="button" class="foot-link" data-modal="privacy">Privacy</button>
+        <button type="button" class="foot-link" data-modal="terms">Terms</button>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>Made with a little honey and a lot of code.</span>
+      <span class="foot-stack">Playwright · linkedom · postcss</span>
+    </div>
+  </footer>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <span id="modal-icon-slot" aria-hidden="true"></span>
+          <h2 id="modal-title" class="modal-title"></h2>
+        </div>
+        <button type="button" id="modal-close" class="btn ghost small modal-close" aria-label="Close modal"></button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module">
+    import { initThemeAndNav } from '/js/theme-nav.js';
+    initThemeAndNav();
+  </script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
