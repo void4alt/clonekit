@@ -136,7 +136,6 @@ try {
     { sel: '.topnav [data-modal="docs"]', title: 'Documentation' },
     { sel: '.topnav [data-modal="changelog"]', title: 'Changelog' },
     { sel: '.topnav [data-modal="examples"]', title: 'Public Examples' },
-    { sel: '.topbar-actions [data-modal="github"]', title: 'Project & CLI Reference' },
     { sel: '.foot-links [data-modal="privacy"]', title: 'Privacy' },
     { sel: '.foot-links [data-modal="terms"]', title: 'Terms of Use' },
   ];
@@ -151,6 +150,8 @@ try {
     await page.waitForSelector('#modal-backdrop', { state: 'hidden', timeout: 3000 });
   }
   ok('nav & footer modals open and close cleanly', allModalsOk);
+  const ghHref = await page.getAttribute('.topbar-actions a.nav-github', 'href');
+  ok('GitHub repo link points to void4alt/clonekit', ghHref === 'https://github.com/void4alt/clonekit', ghHref || '');
 
   const pasteVisible = await page.isVisible('#btn-paste');
   const clearVisible = await page.isVisible('#btn-clear');

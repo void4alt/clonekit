@@ -21,6 +21,8 @@ Paste a URL, render it in headless Chromium, localize stylesheets, images, fonts
 Requires Node.js 22+ (uses built-in `node:sqlite`).
 
 ```bash
+git clone https://github.com/void4alt/clonekit.git
+cd clonekit
 npm install
 npx playwright install chromium
 ```

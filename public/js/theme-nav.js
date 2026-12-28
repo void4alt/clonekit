@@ -123,6 +123,10 @@ GET  /api/jobs/:id/download    Complete bundle.zip</pre>
     title: 'Project & CLI Reference',
     html: `
       <div class="modal-section">
+        <h3>GitHub Repository</h3>
+        <p><a class="btn primary small" href="https://github.com/void4alt/clonekit" target="_blank" rel="noopener noreferrer">github.com/void4alt/clonekit ↗</a></p>
+      </div>
+      <div class="modal-section">
         <h3>Local Repository Layout</h3>
         <pre class="modal-code">site-cloner/
 ├── src/          Express server, Playwright capture, CSS/DOM localizer, zip
@@ -132,7 +136,9 @@ GET  /api/jobs/:id/download    Complete bundle.zip</pre>
       </div>
       <div class="modal-section">
         <h3>CLI &amp; Server Commands</h3>
-        <pre class="modal-code"># Start the local web workbench (http://127.0.0.1:4173)
+        <pre class="modal-code"># Clone and start the local web workbench (http://127.0.0.1:4173)
+git clone https://github.com/void4alt/clonekit.git
+cd clonekit && npm install && npx playwright install chromium
 npm start
 
 # Clone a site directly from the command line
