@@ -1,4 +1,5 @@
 // Zero-dependency browser ZIP reader & CloneKit bundle loader
+import { apiUrl } from './api.js';
 
 const EOCD_SIG = 0x06054b50;
 const CD_SIG = 0x02014b50;
@@ -395,7 +396,7 @@ async function fetchPreviewBytes(jobId, relPath) {
     .split('/')
     .map((seg) => encodeURIComponent(seg))
     .join('/');
-  const res = await fetch(`/api/jobs/${encodeURIComponent(jobId)}/preview/${encodedPath}`);
+  const res = await fetch(apiUrl(`/api/jobs/${encodeURIComponent(jobId)}/preview/${encodedPath}`));
   if (!res.ok) throw new Error(`HTTP ${res.status} loading ${relPath}`);
   return new Uint8Array(await res.arrayBuffer());
 }
@@ -419,7 +420,7 @@ async function buildPreviewFallbackBundle(job, manifest, bundle, reason) {
     const htmlEntry = makeDescriptor({
       path: 'index.html',
       size: htmlBytes.byteLength,
-      previewUrl: `/api/jobs/${encodeURIComponent(job.id)}/preview/index.html`,
+      previewUrl: apiUrl(`/api/jobs/${encodeURIComponent(job.id)}/preview/index.html`),
       loader: async () => htmlBytes,
       bundle,
     });
@@ -459,7 +460,7 @@ async function buildPreviewFallbackBundle(job, manifest, bundle, reason) {
       const cssEntry = makeDescriptor({
         path: cssPath,
         size: cssBytes.byteLength,
-        previewUrl: `/api/jobs/${encodeURIComponent(job.id)}/preview/${cssPath}`,
+        previewUrl: apiUrl(`/api/jobs/${encodeURIComponent(job.id)}/preview/${cssPath}`),
         loader: async () => cssBytes,
         bundle,
       });
@@ -482,7 +483,7 @@ async function buildPreviewFallbackBundle(job, manifest, bundle, reason) {
       makeDescriptor({
         path: relPath,
         size: 0,
-        previewUrl: `/api/jobs/${encodeURIComponent(job.id)}/preview/${relPath}`,
+        previewUrl: apiUrl(`/api/jobs/${encodeURIComponent(job.id)}/preview/${relPath}`),
         loader: () => fetchPreviewBytes(job.id, relPath),
         bundle,
       })
@@ -527,7 +528,7 @@ export async function loadJobBundle(job, manifest) {
 
   if (!zipMissing && !zipTooLarge) {
     try {
-      const res = await fetch(`/api/jobs/${encodeURIComponent(job.id)}/download`);
+      const res = await fetch(apiUrl(`/api/jobs/${encodeURIComponent(job.id)}/download`));
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const ab = await res.arrayBuffer();
       if (activeBundle !== bundle) {
@@ -544,7 +545,7 @@ export async function loadJobBundle(job, manifest) {
           makeDescriptor({
             path: zEntry.path,
             size: zEntry.uncompressedSize || zEntry.compressedSize || 0,
-            previewUrl: `/api/jobs/${encodeURIComponent(job.id)}/preview/${zEntry.path}`,
+            previewUrl: apiUrl(`/api/jobs/${encodeURIComponent(job.id)}/preview/${zEntry.path}`),
             loader: () => extractZipEntry(zipCtx, zEntry),
             bundle,
           })

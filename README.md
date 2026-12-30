@@ -36,7 +36,15 @@ npm start
 # http://127.0.0.1:4173
 ```
 
-Optional environment variables: `PORT` (default `4173`), `HOST` (default `127.0.0.1`), `CLONE_DATA_DIR` (default `./data`).
+Optional environment variables: `PORT` (default `4173`), `HOST` (default `127.0.0.1`), `CLONE_DATA_DIR` (default `./data`), `CORS_ORIGIN` (optional comma-separated allowed frontend origins).
+
+## Deploy (Vercel UI + Docker Backend)
+
+Playwright Chromium + `node:sqlite` + SSE require a persistent Node container for the backend, while the lightweight workbench UI (`public/`) deploys cleanly to Vercel:
+
+1. **Deploy the backend** using the included [Dockerfile](Dockerfile) on Railway, Render, or Fly.io (`PORT=4173`, `HOST=0.0.0.0`).
+2. **Deploy the UI to Vercel** (configured via [vercel.json](vercel.json) with `outputDirectory: "public"`).
+3. Open **Configuration & capture options → Backend API URL** in the Vercel UI (or pass `?api=https://your-backend.example.com`) to connect it to your backend.
 
 ## CLI Usage
 
