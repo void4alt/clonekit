@@ -12,3 +12,5 @@ clone-*/
 *.db
 *.db-*
 *.sqlite*
+.vercel
+.env*
