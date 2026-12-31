@@ -1,7 +1,6 @@
 import { HIVE_EMPTY_SVG, DOWNLOAD_SVG, CLEAR_SVG } from './js/assets-svg.js';
 import { initThemeAndNav, showToast } from './js/theme-nav.js';
 import { initInspector, loadWorkspaceBundle, clearWorkspaceBundle } from './js/inspector.js';
-import { getApiBase, setApiBase, apiUrl } from './js/api.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -86,7 +85,7 @@ function vpLabel(vp) {
 }
 
 async function api(path, opts) {
-  const res = await fetch(apiUrl(path), opts);
+  const res = await fetch(path, opts);
   let body = null;
   try {
     body = await res.json();
@@ -104,14 +103,11 @@ async function checkHealth() {
     const h = await api('/api/health');
     el.textContent = h.pending ? `api online · ${h.pending} queued` : 'api online';
     el.classList.remove('down');
-    el.title = getApiBase() ? `Connected to ${getApiBase()}` : 'Local CloneKit server is online';
+    el.title = 'Local CloneKit server is online';
   } catch {
-    const isRemoteStatic = location.hostname !== '127.0.0.1' && location.hostname !== 'localhost' && !getApiBase();
-    el.textContent = isRemoteStatic ? 'connect backend' : 'api offline';
+    el.textContent = 'api offline';
     el.classList.add('down');
-    el.title = isRemoteStatic
-      ? 'Set Backend API URL under Configuration & capture options'
-      : 'Local CloneKit server is unreachable';
+    el.title = 'Local CloneKit server is unreachable';
   }
 }
 
@@ -259,7 +255,7 @@ function updateShotImage(imgEl, vp, { allowFallback = false } = {}) {
     }
     setShotMissing(imgEl, targetVp, true);
   };
-  imgEl.src = apiUrl(`/api/jobs/${state.job.id}/shots/${encodeURIComponent(targetVp)}.png?t=${state.job.finishedAt || Date.now()}`);
+  imgEl.src = `/api/jobs/${state.job.id}/shots/${encodeURIComponent(targetVp)}.png?t=${state.job.finishedAt || Date.now()}`;
 }
 
 function applyPreviewVp() {
@@ -297,7 +293,7 @@ function loadFrame(force = false) {
   if (!state.job) return;
   const iframe = $('#preview-frame');
   if (!iframe) return;
-  const src = apiUrl(`/api/jobs/${state.job.id}/preview/?v=${state.job.finishedAt || 0}`);
+  const src = `/api/jobs/${state.job.id}/preview/?v=${state.job.finishedAt || 0}`;
   if (force || iframe.src !== new URL(src, location.href).href) {
     iframe.src = src;
   }
@@ -412,7 +408,7 @@ function renderResult(job, manifest, { fresh = false } = {}) {
   $('#result-badges').innerHTML = badges.join('');
 
   const openBtn = $('#btn-open');
-  if (openBtn) openBtn.href = apiUrl(`/api/jobs/${job.id}/preview/`);
+  if (openBtn) openBtn.href = `/api/jobs/${job.id}/preview/`;
 
   const dlBtn = $('#btn-download');
   if (dlBtn) {
@@ -425,7 +421,7 @@ function renderResult(job, manifest, { fresh = false } = {}) {
     } else {
       dlBtn.classList.remove('disabled');
       dlBtn.setAttribute('aria-disabled', 'false');
-      dlBtn.href = apiUrl(`/api/jobs/${job.id}/download`);
+      dlBtn.href = `/api/jobs/${job.id}/download`;
       dlBtn.setAttribute('download', '');
       dlBtn.title = 'Download complete bundle.zip';
     }
@@ -497,7 +493,7 @@ function renderHistory() {
           <div class="job-meta">${esc(j.mode === 'live' ? 'live · ' : 'static · ')}${esc(meta)}</div>
           <div class="job-actions">
             <button type="button" class="btn ghost small" data-open="${esc(j.id)}" data-stop="1">Open</button>
-            ${j.status === 'done' ? `<a class="icon-btn" href="${esc(apiUrl(`/api/jobs/${encodeURIComponent(j.id)}/download`))}" download title="Download bundle.zip" aria-label="Download bundle.zip" data-stop="1">${DOWNLOAD_SVG}</a>` : ''}
+            ${j.status === 'done' ? `<a class="icon-btn" href="/api/jobs/${esc(j.id)}/download" download title="Download bundle.zip" aria-label="Download bundle.zip" data-stop="1">${DOWNLOAD_SVG}</a>` : ''}
             <button type="button" class="icon-btn danger" data-del="${esc(j.id)}" data-stop="1" title="${inFlight ? 'Cannot delete while job is running' : 'Delete clone'}" aria-label="Delete clone" ${inFlight ? 'disabled' : ''}>${CLEAR_SVG}</button>
           </div>
         </div>`;
@@ -577,7 +573,7 @@ function subscribe(jobId) {
     startPolling(jobId);
     return;
   }
-  const es = new EventSource(apiUrl(`/api/jobs/${jobId}/events`));
+  const es = new EventSource(`/api/jobs/${jobId}/events`);
   state.es = es;
   es.addEventListener('job', (ev) => {
     try {
@@ -861,20 +857,6 @@ async function boot() {
     { sourceEl: $('#pane-source'), inspectorsEl: $('#pane-inspectors') },
     { onCopy: () => showToast('Honey collected!', 'success') },
   );
-  const apiInput = $('#api-base-input');
-  if (apiInput) {
-    apiInput.value = getApiBase();
-    apiInput.addEventListener('change', async () => {
-      try {
-        const next = setApiBase(apiInput.value);
-        apiInput.value = next;
-        await Promise.all([checkHealth(), refreshHistory()]);
-        showToast(next ? `Backend set to ${next}` : 'Using same-origin /api', 'info');
-      } catch (err) {
-        setFormError(err.message);
-      }
-    });
-  }
   wire();
 
   try {

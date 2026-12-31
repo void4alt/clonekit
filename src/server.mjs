@@ -58,13 +58,6 @@ const dataDir = process.env.CLONE_DATA_DIR || path.join(rootDir, 'data');
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || '127.0.0.1';
 
-const CORS_ORIGIN = process.env.CORS_ORIGIN || '';
-const FRAME_ANCESTORS = [
-  "'self'",
-  'https://*.vercel.app',
-  ...(CORS_ORIGIN ? CORS_ORIGIN.split(',').map((s) => s.trim()).filter(Boolean) : []),
-].join(' ');
-
 const PREVIEW_CSP_STATIC = [
   "default-src 'self' data: blob:",
   "script-src 'none'",
@@ -77,7 +70,7 @@ const PREVIEW_CSP_STATIC = [
   "connect-src 'none'",
   "base-uri 'self'",
   "form-action 'none'",
-  `frame-ancestors ${FRAME_ANCESTORS}`,
+  "frame-ancestors 'self'",
 ].join('; ');
 
 const PREVIEW_CSP = [
@@ -93,7 +86,7 @@ const PREVIEW_CSP = [
   "worker-src 'self' blob:",
   "base-uri 'self'",
   "form-action 'none'",
-  `frame-ancestors ${FRAME_ANCESTORS}`,
+  "frame-ancestors 'self'",
 ].join('; ');
 
 const db = openDb(path.join(dataDir, 'jobs.db'));
@@ -138,20 +131,6 @@ function jobDir(id) {
 
 const app = express();
 app.disable('x-powered-by');
-app.use('/api', (req, res, next) => {
-  const origin = req.get('origin');
-  const allowed = CORS_ORIGIN
-    ? CORS_ORIGIN.split(',').map((s) => s.trim()).includes(origin)
-    : origin && /^https:\/\/[a-z0-9-]+\.vercel\.app$|^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(origin);
-  if (allowed) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
-    res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-  }
-  if (req.method === 'OPTIONS') return res.status(204).end();
-  next();
-});
 app.use('/__api', express.raw({ type: '*/*', limit: '8mb' }));
 app.use(express.json({ limit: '100kb' }));
 

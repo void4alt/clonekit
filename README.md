@@ -36,15 +36,15 @@ npm start
 # http://127.0.0.1:4173
 ```
 
-Optional environment variables: `PORT` (default `4173`), `HOST` (default `127.0.0.1`), `CLONE_DATA_DIR` (default `./data`), `CORS_ORIGIN` (optional comma-separated allowed frontend origins).
+Optional environment variables: `PORT` (default `4173`), `HOST` (default `127.0.0.1`), `CLONE_DATA_DIR` (default `./data`).
 
-## Deploy (Vercel UI + Docker Backend)
+## Hosting Live (Docker)
 
-Playwright Chromium + `node:sqlite` + SSE require a persistent Node container for the backend, while the lightweight workbench UI (`public/`) deploys cleanly to Vercel:
+CloneKit requires a persistent Node 22 + Chromium container (not serverless/static hosts). Use the included [Dockerfile](Dockerfile) on **Railway**, **Render**, or **Fly.io**:
 
-1. **Deploy the backend** using the included [Dockerfile](Dockerfile) on Railway, Render, or Fly.io (`PORT=4173`, `HOST=0.0.0.0`).
-2. **Deploy the UI to Vercel** (configured via [vercel.json](vercel.json) with `outputDirectory: "public"`).
-3. Open **Configuration & capture options → Backend API URL** in the Vercel UI (or pass `?api=https://your-backend.example.com`) to connect it to your backend.
+1. Create a new Web Service from `https://github.com/void4alt/clonekit` using **Docker**.
+2. Set `HOST=0.0.0.0` (and `PORT` if required by your host) and optionally mount a persistent disk at `/app/data` (`CLONE_DATA_DIR=/app/data`).
+3. Protect the public URL with auth/reverse-proxy access control before sharing it, as CloneKit has no built-in user login.
 
 ## CLI Usage
 

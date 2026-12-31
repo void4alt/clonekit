@@ -1,7 +1,6 @@
 node_modules/
 data/
 .tmp/
-.vercel/
 clone-*/
 *.log
 .DS_Store
@@ -12,5 +11,3 @@ clone-*/
 *.db
 *.db-*
 *.sqlite*
-.vercel
-.env*
